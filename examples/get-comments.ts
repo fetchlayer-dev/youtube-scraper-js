@@ -7,7 +7,6 @@ const client = new FetchLayerYoutube({
 const response = await client.getComments({
   videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
   sort: 'top',
-  depth: 1,
   pages: 2,
 });
 

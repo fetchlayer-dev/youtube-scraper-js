@@ -1,4 +1,4 @@
-export type YoutubeEndpoint = 'comments';
+export type YoutubeEndpoint = 'comments' | 'transcript' | 'comments/replies';
 
 export type CommentSort = 'top' | 'newest';
 
@@ -25,8 +25,19 @@ export interface RequestOptions {
 export interface GetCommentsParams {
   videoUrl: string;
   sort?: CommentSort;
-  depth?: number;
+  limit?: number;
   pages?: number;
+}
+
+export interface GetTranscriptParams {
+  videoUrl: string;
+  language?: string;
+}
+
+export interface GetCommentRepliesParams {
+  videoUrl: string;
+  commentId: string;
+  depth?: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -47,13 +58,14 @@ export interface BaseResponse {
   transport?: string;
 }
 
-/** A single YouTube comment (recursive — may contain nested replies) */
+/** A single YouTube comment */
 export interface YoutubeComment {
   username?: string;
   comment?: string;
   likes?: number;
   hasReplies?: boolean;
   date?: string;
+  /** Only present in /comments/replies responses */
   nestedReplies?: YoutubeComment[];
 }
 
@@ -65,7 +77,34 @@ export interface CommentsResponse extends BaseResponse {
   fetchedCommentCount?: number;
   totalCommentCount?: number;
   sort?: string;
-  depth?: number;
   pagesFetched?: number;
   scrapeDurationMs?: number;
+}
+
+/** A single transcript segment */
+export interface TranscriptSegment {
+  start: number;
+  duration: number;
+  text: string;
+}
+
+/** Response from getTranscript */
+export interface TranscriptResponse extends BaseResponse {
+  videoUrl?: string;
+  language?: string;
+  segments?: TranscriptSegment[];
+  text?: string;
+}
+
+/** Response from getCommentReplies */
+export interface CommentRepliesResponse extends BaseResponse {
+  videoUrl?: string;
+  commentId?: string;
+  username?: string;
+  comment?: string;
+  likes?: number;
+  hasReplies?: boolean;
+  date?: string;
+  nestedReplies?: YoutubeComment[];
+  depth?: number;
 }

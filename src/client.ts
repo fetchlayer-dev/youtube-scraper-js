@@ -1,10 +1,14 @@
 import { FetchLayerError } from './errors';
 import type {
+  CommentRepliesResponse,
   CommentsResponse,
   FetchLayerClientOptions,
+  GetCommentRepliesParams,
   GetCommentsParams,
+  GetTranscriptParams,
   JsonObject,
   RequestOptions,
+  TranscriptResponse,
   YoutubeEndpoint,
 } from './types';
 
@@ -119,6 +123,14 @@ export class FetchLayerYoutube {
 
   getComments<TResponse extends object = CommentsResponse>(params: GetCommentsParams, options?: RequestOptions) {
     return this.request<TResponse>('comments', params, options);
+  }
+
+  getTranscript<TResponse extends object = TranscriptResponse>(params: GetTranscriptParams, options?: RequestOptions) {
+    return this.request<TResponse>('transcript', params, options);
+  }
+
+  getCommentReplies<TResponse extends object = CommentRepliesResponse>(params: GetCommentRepliesParams, options?: RequestOptions) {
+    return this.request<TResponse>('comments/replies', params, options);
   }
 }
 

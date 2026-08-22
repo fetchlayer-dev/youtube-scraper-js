@@ -4,9 +4,9 @@
 [![license](https://img.shields.io/npm/l/@fetchlayer/youtube)](https://github.com/fetchlayer-dev/youtube-scraper-js/blob/main/LICENSE)
 [![types](https://img.shields.io/npm/types/@fetchlayer/youtube)](https://www.npmjs.com/package/@fetchlayer/youtube)
 
-The official JavaScript & TypeScript SDK for the [FetchLayer](https://fetchlayer.dev) YouTube Comments API.
+The official JavaScript & TypeScript SDK for the [FetchLayer](https://fetchlayer.dev) YouTube API.
 
-Scrape YouTube comments. Pull nested replies. Get likes, authors, and dates. All as clean JSON from a single API — no Google Cloud project, no OAuth, no HTML parsing.
+Scrape YouTube comments. Pull reply threads. Extract video transcripts. Get likes, authors, and dates. All as clean JSON from a single API — no Google Cloud project, no OAuth, no HTML parsing.
 
 > **Open-source SDK, hosted API.** This package is MIT-licensed. The API requires a free [FetchLayer API key](https://fetchlayer.dev/signin) — no subscriptions, no contracts, no lock-in. Pay only for what you use.
 
@@ -47,7 +47,6 @@ const youtube = new FetchLayerYoutube({
 const comments = await youtube.getComments({
   videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   sort: "top",
-  depth: 1,
   pages: 2,
 });
 
@@ -66,7 +65,7 @@ console.log(comments);
 | HTML structure changes break your parser | You get stable JSON |
 | YouTube Data API needs a Google Cloud project + quota | Simple Bearer token, no quota |
 | Maintaining scraping infra is a full-time job | `npm install` and done |
-| You need comments AND nested replies | One endpoint, one SDK |
+| You need comments, replies, AND transcripts | Three endpoints, one SDK |
 
 ---
 
@@ -78,7 +77,9 @@ const youtube = new FetchLayerYoutube({ apiKey });
 
 | Method | What it does |
 | --- | --- |
-| `youtube.getComments(params)` | Scrape comments and nested replies from a video |
+| `youtube.getComments(params)` | Scrape top-level comments from a video |
+| `youtube.getCommentReplies(params)` | Fetch replies to a specific comment |
+| `youtube.getTranscript(params)` | Extract video transcript with timestamps |
 
 ---
 
@@ -90,7 +91,6 @@ const youtube = new FetchLayerYoutube({ apiKey });
 const response = await youtube.getComments({
   videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   sort: "top", // "top" (most liked) or "newest"
-  depth: 1,    // include one level of replies
   pages: 3,    // scroll for more comments
 });
 
@@ -110,19 +110,32 @@ const response = await youtube.getComments({
 });
 ```
 
-### Walk nested replies
+### Fetch replies to a specific comment
 
 ```ts
-const response = await youtube.getComments({
+const thread = await youtube.getCommentReplies({
   videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  commentId: "Ugz...",
   depth: 2,
 });
 
-for (const comment of response.comments ?? []) {
-  console.log(`@${comment.username}: ${comment.comment}`);
-  for (const reply of comment.nestedReplies ?? []) {
-    console.log(`  ↳ @${reply.username}: ${reply.comment}`);
-  }
+console.log(thread.comment);
+for (const reply of thread.nestedReplies ?? []) {
+  console.log(`  ↳ @${reply.username}: ${reply.comment}`);
+}
+```
+
+### Extract a video transcript
+
+```ts
+const transcript = await youtube.getTranscript({
+  videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  language: "en",
+});
+
+console.log(transcript.text);
+for (const segment of transcript.segments ?? []) {
+  console.log(`[${segment.start}s] ${segment.text}`);
 }
 ```
 
