@@ -1,14 +1,17 @@
-# YouTube Comments Scraper & API Client for JavaScript / TypeScript
+# FetchLayer YouTube SDK for JavaScript & TypeScript
+
+> YouTube comments scraper & API client: comments, reply threads and transcripts as JSON.
 
 [![npm](https://img.shields.io/npm/v/@fetchlayer/youtube)](https://www.npmjs.com/package/@fetchlayer/youtube)
 [![license](https://img.shields.io/npm/l/@fetchlayer/youtube)](https://github.com/fetchlayer-dev/youtube-scraper-js/blob/main/LICENSE)
 [![types](https://img.shields.io/npm/types/@fetchlayer/youtube)](https://www.npmjs.com/package/@fetchlayer/youtube)
+[![docs](https://img.shields.io/badge/docs-fetchlayer.dev-111)](https://fetchlayer.dev/documentation/youtube)
 
-The official JavaScript & TypeScript SDK for the [FetchLayer](https://fetchlayer.dev) YouTube API.
+The official JavaScript & TypeScript SDK for the [FetchLayer](https://fetchlayer.dev/) YouTube API. FetchLayer is the public-data API for 41 platforms — Reddit, X/Twitter, TikTok, Instagram, YouTube, app-store and Google reviews, ad libraries, storefronts and search — over REST or as an [MCP server](https://fetchlayer.dev/mcp) for AI agents.
 
 Scrape YouTube comments. Pull reply threads. Extract video transcripts. Get likes, authors, and dates. All as clean JSON from a single API — no Google Cloud project, no OAuth, no HTML parsing.
 
-> **Open-source SDK, hosted API.** This package is MIT-licensed. The API requires a free [FetchLayer API key](https://fetchlayer.dev/signin) — no subscriptions, no contracts, no lock-in. Pay only for what you use.
+> **Open-source SDK, hosted API.** This package is MIT-licensed. The API requires a free [FetchLayer API key](https://fetchlayer.dev/signin) — 30 free requests, no card, no contract. Pay only for what you use.
 
 ---
 
@@ -61,7 +64,6 @@ console.log(comments);
 
 | Problem | FetchLayer |
 | --- | --- |
-| YouTube blocks your IP | We handle rotation and resilience |
 | HTML structure changes break your parser | You get stable JSON |
 | YouTube Data API needs a Google Cloud project + quota | Simple Bearer token, no quota |
 | Maintaining scraping infra is a full-time job | `npm install` and done |
@@ -183,7 +185,7 @@ const youtube = new FetchLayerYoutube({
 
 You call FetchLayer → FetchLayer returns structured YouTube comment data as JSON → you use it however you want.
 
-No YouTube account needed. No Google Cloud project. No scraping infrastructure on your end.
+No Google Cloud project.
 
 ---
 
@@ -191,10 +193,10 @@ No YouTube account needed. No Google Cloud project. No scraping infrastructure o
 
 | | |
 | --- | --- |
-| **Free tier** | Included with every account — start building immediately |
+| **Free to start** | 30 free requests on every new account, no card |
 | **Pay-as-you-go** | $1.99 per 1,000 requests. Credits never expire. |
 | **Subscriptions** | Available for heavy use — predictable pricing at scale |
-| **Rate limits** | None |
+| **Rate limits** | No fixed limits on the shared API |
 
 No credit card required to start. No monthly commitment. No overages. [Get your API key →](https://fetchlayer.dev/signin)
 
@@ -207,7 +209,33 @@ No credit card required to start. No monthly commitment. No overages. [Get your 
 - **Competitive intelligence** — monitor comments on competitor videos and launches
 - **Sentiment analysis** — pull comments and run NLP on real viewer opinions
 - **Community management** — track feedback and engagement across your channel
-- **AI agents** — give your LLM real-time YouTube context via FetchLayer's [MCP server](https://fetchlayer.dev/youtube-comments-api)
+- **AI agents** — give your LLM real-time YouTube context via FetchLayer's [MCP server](https://fetchlayer.dev/mcp)
+
+---
+
+## Using with AI agents and LLMs
+
+Copy this into your agent's instructions or a coding assistant:
+
+```ts
+// npm i @fetchlayer/youtube   ·   export FETCHLAYER_API_KEY=...   (free key: https://fetchlayer.dev/signin)
+import { FetchLayerYoutube } from "@fetchlayer/youtube";
+const youtube = new FetchLayerYoutube({ apiKey: process.env.FETCHLAYER_API_KEY! });
+const { comments } = await youtube.getComments({ videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", sort: "top" });
+for (const c of comments ?? []) console.log(`${c.username}: ${c.comment} (${c.likes} likes)`);
+```
+
+Field names follow the [FetchLayer YouTube API reference](https://fetchlayer.dev/documentation/youtube). Paging: pass a response's `nextCursor` back as `cursor` with the same other parameters. Prefer no code? Connect FetchLayer's [MCP server](https://fetchlayer.dev/mcp) to Claude, Cursor or any MCP client and ask in plain English.
+
+---
+
+## Related SDKs
+
+All official [FetchLayer](https://fetchlayer.dev/) SDKs live in the [fetchlayer-dev](https://github.com/fetchlayer-dev) organization:
+
+- [@fetchlayer/reddit](https://github.com/fetchlayer-dev/reddit-scraper-js) — Reddit (`npm i @fetchlayer/reddit`)
+- [@fetchlayer/twitter](https://github.com/fetchlayer-dev/twitter-scraper-js) — Twitter/X (`npm i @fetchlayer/twitter`)
+- [@fetchlayer/appstore](https://github.com/fetchlayer-dev/appstore-scraper-js) — App Store reviews (`npm i @fetchlayer/appstore`)
 
 ---
 
