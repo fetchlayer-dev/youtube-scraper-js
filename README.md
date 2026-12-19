@@ -1,5 +1,11 @@
 # FetchLayer YouTube SDK for JavaScript & TypeScript
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/youtube-scraper-js/main/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/youtube-scraper-js/main/assets/banner-light.svg">
+  <img alt="FetchLayer for YouTube: official YouTube SDK for JavaScript and TypeScript" src="https://raw.githubusercontent.com/fetchlayer-dev/youtube-scraper-js/main/assets/banner.png" width="100%">
+</picture>
+
 > YouTube comments scraper & API client: comments, reply threads and transcripts as JSON.
 
 [![npm](https://img.shields.io/npm/v/@fetchlayer/youtube)](https://www.npmjs.com/package/@fetchlayer/youtube)
